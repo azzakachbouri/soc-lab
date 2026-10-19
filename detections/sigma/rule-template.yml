@@ -1,0 +1,4 @@
+# TODO(owner): write an owner-selected Sigma rule.
+# Decide and document the behavior, confirmed log source, field mapping,
+# detection conditions, false positives, and ATT&CK technique before adding logic.
+# This comment-only YAML is a placeholder, not an operational Sigma rule.
