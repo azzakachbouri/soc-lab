@@ -75,4 +75,5 @@ filtered by source. The connection was reset before authentication finished
    my own normal logins, so the tag alone does not make it a useful detection.
 5. Rule 5502 has compliance tags but no ATT&CK mapping.
 
-Next: a frequency-based rule for repeated SSH attempts (Phase 3).
+Next: trigger rule 5712 (8 matches of 5710 from one source within 120 seconds) and
+look for gaps in how Wazuh handles other attack variants (Phase 2 and 3).
