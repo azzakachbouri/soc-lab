@@ -36,7 +36,7 @@ but the line is the end of a `sudo` session, not a user logging out. I read
 `ssh nonexistentuser1@192.168.56.102` and did not complete a login.
 
 ![JSON of the 5710 alert](../images/ssh-5710-json.png)
-(../images/ssh-5710-json-2.png)
+![Additional fields from the 5710 alert](../images/ssh-5710-json-2.png)
 Raw log line:
 
 ```
