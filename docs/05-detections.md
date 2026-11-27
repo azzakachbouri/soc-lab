@@ -1,18 +1,12 @@
 # Detection engineering worksheet
 
-Wazuh does not execute Sigma YAML directly. Sigma is a portable way to describe detection logic; the owner must decide the behavior, fields, conditions, false-positive handling, and ATT&CK mapping, then author an implementation appropriate for Wazuh's decoded events.
+Wazuh does not execute Sigma YAML directly. I use Sigma as a portable way to describe detection logic; this lab's Bash-from-`/tmp` detection is implemented as a Wazuh XML rule against the decoded Audit event.
 
-## Worksheet for future detections
+## Notes for future detections
 
-- Behavior to detect and why it matters: **TODO(owner)**
-- Confirmed event source and raw sample: **TODO(owner)**
-- Field names and decoder confirmed from Wazuh: **TODO(owner)**
-- Detection conditions and threshold: **TODO(owner)**
-- ATT&CK technique and mapping rationale: **TODO(owner)**
-- Expected false positives and exclusions: **TODO(owner)**
-- Positive and benign near-miss samples: **TODO(owner)**
+For each new detection, I record the behavior, a raw event sample, confirmed decoded fields, matching conditions, ATT&CK rationale, likely false positives, and positive and benign test results.
 
-The repository records these Wazuh facts for reference: rule 5710 (level 5) matches `illegal user|invalid user` under parent rule 5700; rule 5712 correlates eight matches of 5710 from the same source IP within 120 seconds, with a 60 second ignore period. Both machines collect journald logs; `agent-ubuntu` also sends `/var/log/audit/audit.log` to Wazuh.
+In this lab, rule 5710 (level 5) matches `illegal user|invalid user` under parent rule 5700; rule 5712 correlates eight matches of 5710 from the same source IP within 120 seconds, with a 60 second ignore period. Both machines collect journald logs; `agent-ubuntu` also sends `/var/log/audit/audit.log` to Wazuh.
 
 ## Detection 1 — Bash script launched from `/tmp`
 
@@ -33,10 +27,11 @@ The repository records these Wazuh facts for reference: rule 5710 (level 5) matc
 - Manager rule file: `/var/ossec/etc/rules/soc_lab_audit_rules.xml`
 - Configuration validation: `/var/ossec/bin/wazuh-analysisd -t` returned `exit=0`.
 - The Wazuh manager was restarted before the live test.
-- The temporary endpoint Audit rules were removed after the test.
-- **Next validation:** tune the rule if benign `bash /tmp/...` activity creates too many alerts, and record any real-world false positives from the lab workload.
+- The initial live tests used temporary endpoint Audit rules, which were removed after testing. I later installed the persistent rules on `agent-ubuntu` at `/etc/audit/rules.d/soc-lab.rules` and loaded them with `sudo augenrules --load`.
+- **Persistent endpoint source:** [`soc-lab.rules`](../detections/audit/soc-lab.rules). I checked the active rules with `sudo auditctl -l | grep audit-wazuh-c`. A reboot test has not yet been recorded.
+- **Next tuning step:** record any benign Bash scripts launched from `/tmp` and adjust the detection if they create too many alerts.
 
 ## Validation worksheet
 
-After the owner writes a detection, test representative one-line events with `/var/ossec/bin/wazuh-logtest`. Record the exact sample and output. Then confirm the event reaches Wazuh during a manual lab run and check for duplicate built-in alerts. Do not edit packaged default Wazuh rules.
+For each rule I add, I test representative events with `/var/ossec/bin/wazuh-logtest`, record the sample and output, confirm a live event reaches Wazuh, and check for duplicate built-in alerts. I keep custom rules under `/var/ossec/etc/rules/`, not in Wazuh's packaged ruleset.
 

@@ -99,6 +99,10 @@ After rule 100501 was added to the manager and the manager restarted, the test w
 - **Cleanup:** `rm -- "$TMPFILE"` and both `auditctl -d` commands were run; no errors were shown.
 - **Conclusion:** the custom rule matched the Bash execution and distinguished it from generic level-3 rule 80792 events.
 
+### Persistent Audit configuration
+
+After the test and near-miss checks, I installed the same `execve` rules persistently on `agent-ubuntu` in `/etc/audit/rules.d/soc-lab.rules`, loaded them with `sudo augenrules --load`, and checked the active rules with `sudo auditctl -l | grep 'audit-wazuh-c'`. The tracked rule file is [`../detections/audit/soc-lab.rules`](../detections/audit/soc-lab.rules). I have not yet recorded a reboot test.
+
 ## Benign near-miss check
 
 The command `bash -c 'echo "SOC lab benign command test"'` was run as `azza` while the temporary Audit rules were active. Wazuh showed the expected level-3 rule 80792 events for `/usr/bin/bash` and `/usr/bin/date` around Nov 27, 2026 14:16:31 (dashboard time; timezone not confirmed). No new rule 100501 alert appeared at that time; the only result was the earlier positive Atomic-test alert around 14:04. This confirms the benign Bash command reached Wazuh and the custom rule did not overmatch it.

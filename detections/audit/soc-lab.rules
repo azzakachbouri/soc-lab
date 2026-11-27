@@ -1,0 +1,4 @@
+# Wazuh lab: record program executions by the regular lab account (UID 1000).
+# The agent forwards /var/log/audit/audit.log to Wazuh.
+-a always,exit -F arch=b64 -S execve -F euid=1000 -k audit-wazuh-c
+-a always,exit -F arch=b32 -S execve -F euid=1000 -k audit-wazuh-c

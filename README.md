@@ -14,9 +14,9 @@ A small Wazuh lab for learning alert investigation and detection engineering. Si
 
 | Phase | Status |
 |---|---|
-| 1. Lab setup | Running; agent enrolled |
+| 1. Lab setup | **Completed** — agent enrolled; `auditd` is active and persistent `execve` rules are loaded on `agent-ubuntu` |
 | 2. Attack simulation | Manual SSH test documented; Atomic T1059.004 test generated an alert |
-| 3. Custom detections | Rule 100501 passed positive and benign near-miss checks |
+| 3. Custom detections | **Completed** — rule 100501 passed positive and benign near-miss checks; its Audit event source is configured persistently |
 | 4. TCP-proxy logs | Planned |
 | 5. Incident report | Planned |
 | 6. Cloud logs (optional) | Planned |
@@ -36,11 +36,13 @@ A small Wazuh lab for learning alert investigation and detection engineering. Si
 
 ```mermaid
 flowchart LR
-  Host[Windows host\n192.168.56.1] -->|SSH / test traffic| Agent[Ubuntu agent\n192.168.56.102]
-  Agent -->|collected events| Manager[Wazuh manager\n192.168.56.101]
+  Host[Windows host\n192.168.56.1] -->|SSH / test traffic| Agent[Ubuntu agent\n192.168.56.102\nWazuh agent + auditd]
+  Agent -->|journald + /var/log/audit/audit.log| Manager[Wazuh manager\n192.168.56.101]
   Manager --> Indexer[Wazuh indexer]
   Indexer --> Dashboard[Wazuh dashboard]
 ```
+
+On `agent-ubuntu`, `auditd` is active, persistent execution rules are loaded from `/etc/audit/rules.d/soc-lab.rules`, and Wazuh collects `/var/log/audit/audit.log`. The tracked copy is [`detections/audit/soc-lab.rules`](detections/audit/soc-lab.rules).
 
 ## Before the Atomic test
 

@@ -18,6 +18,30 @@ Both VMs reach each other on the Host-only network (`192.168.56.0/24`). Wazuh tr
 
 The manager also monitors itself as agent `000`.
 
+## Linux Audit on `agent-ubuntu`
+
+`auditd` is installed and active. The Wazuh agent is configured to collect `/var/log/audit/audit.log`. The tested execution rules are saved in [`detections/audit/soc-lab.rules`](../detections/audit/soc-lab.rules); they record `execve` events for effective user ID 1000 on 32-bit and 64-bit syscall interfaces using the `audit-wazuh-c` key. Wazuh rule 100501 uses these records to detect Bash scripts launched from `/tmp`.
+
+**Persistent rules are installed and loaded** on `agent-ubuntu` in `/etc/audit/rules.d/soc-lab.rules`. They record `execve` events for effective UID 1000 on both 64-bit and 32-bit syscall interfaces. The tracked copy is [`detections/audit/soc-lab.rules`](../detections/audit/soc-lab.rules).
+
+Installation and load commands used:
+
+```bash
+sudo tee /etc/audit/rules.d/soc-lab.rules >/dev/null <<'EOF'
+# Record program executions by the lab account, UID 1000.
+-a always,exit -F arch=b64 -S execve -F euid=1000 -k audit-wazuh-c
+-a always,exit -F arch=b32 -S execve -F euid=1000 -k audit-wazuh-c
+EOF
+
+sudo augenrules --check
+sudo augenrules --load
+sudo auditctl -l | grep 'audit-wazuh-c'
+```
+
+`augenrules` combines `.rules` files from `/etc/audit/rules.d/` and loads them into Audit. Saving the rules there makes them available at boot; `auditctl -l` confirms the rules are active now. [Ubuntu `augenrules` manual](https://manpages.ubuntu.com/manpages/focal/man8/augenrules.8.html)
+
+These rules record every program execution by the lab account, so normal activity can create many routine Audit events. The scope is limited to effective UID 1000. A reboot test has not yet been recorded.
+
 ## Enrollment and snapshots
 
 `agent-ubuntu` is enrolled as agent `001`. The dashboard has shown it Active.
