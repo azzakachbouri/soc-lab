@@ -1,0 +1,12 @@
+<group name="local,audit,execution,">
+  <rule id="100501" level="7">
+    <if_sid>80792</if_sid>
+    <field name="audit.exe">^/usr/bin/bash$</field>
+    <field name="audit.execve.a1" type="pcre2">^/tmp/</field>
+    <description>Audit: Bash executed a script from /tmp.</description>
+    <mitre>
+      <id>T1059.004</id>
+    </mitre>
+    <group>audit_command,execution,t1059.004,</group>
+  </rule>
+</group>

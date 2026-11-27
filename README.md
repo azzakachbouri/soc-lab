@@ -15,8 +15,8 @@ A small Wazuh lab for learning alert investigation and detection engineering. Si
 | Phase | Status |
 |---|---|
 | 1. Lab setup | Running; agent enrolled |
-| 2. SSH detection | Manual invalid-user test documented; Atomic test next |
-| 3. Custom detections | Planned |
+| 2. Attack simulation | Manual SSH test documented; Atomic T1059.004 test generated an alert |
+| 3. Custom detections | Rule 100501 passed positive and benign near-miss checks |
 | 4. TCP-proxy logs | Planned |
 | 5. Incident report | Planned |
 | 6. Cloud logs (optional) | Planned |
