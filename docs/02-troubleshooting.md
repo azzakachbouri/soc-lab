@@ -1,57 +1,18 @@
 # Troubleshooting
 
-## 1. `curl` printed the installer instead of saving it
+## Agent boots into emergency mode
 
-**Cause:** wrong option. **Fix:** `curl -fsSLO <url>` saves the file.
+The cloned VM inherited a VirtualBox shared-folder mount (`linux_access`) in `/etc/fstab`. The entry is now commented out, so Ubuntu skips it. Confirm a normal boot after the next restart.
 
-## 2. Installer failed while downloading wazuh-dashboard
+## SSH alerts stopped while the agent showed Active (Nov 26–27)
 
-**Symptom:** network read error during the download. `wazuh-manager` stayed
-half-installed (dpkg state `ic`).
+**Observed:** `sshd` logged invalid-user attempts, and `wazuh-logtest` matched rule 5710, but the manager had no matching alert during the affected periods. The agent reported `connected`. Wazuh raw-event archiving was off, so we could not verify whether unalerted events reached the manager.
 
-**Problem:** the package's `postrm` script also failed, so the package could not
-be removed normally.
+**Checks:** the server had about 5 GB available memory, 74% disk use, and no host sleep or kernel link event. The agent kernel recorded soft lockups lasting 6.5 and 3.4 hours. Server journal alerts stopped at 09:19 UTC, and its log rotated at 09:17 UTC. These clues do not establish the cause.
 
-**Fix:** moved the failing `postrm` script aside, then ran
-`dpkg --purge --force-all`, and reran the installer.
+**Recovery:** restarting the agent on Nov 26 restored alerts. On Nov 27, both agent and manager were restarted and alerts returned. Since more than one component was restarted, the cause remains **unknown**.
 
-**Note:** `--force-all` is a last resort and can leave the system inconsistent.
-Next time I would try `apt --fix-broken install` first.
+**For the next occurrence:** save `/var/ossec/logs/ossec.log` from both machines before restarting. After an agent restart, wait 30 seconds, confirm it is Active, send one test event, and verify the matching alert in `/var/ossec/logs/alerts/alerts.json` before running an exercise.
 
-## 3. No copy-paste in the VM console
+`probe2` has zero matches in `alerts.json`. It was logged before the agent's journald reader started; it may have been missed, but that is not confirmed.
 
-**Fix:** use SSH from PowerShell (right-click pastes into the terminal).
-
-## 4. SSH username confusion
-
-**Symptom:** `Permission denied` although the password was correct.
-
-**Cause:** I typed the hostname before the `@` instead of the username.
-SSH needs `ssh USERNAME@ADDRESS` (for example `ssh wazuh@192.168.56.101`).
-
-## 5. Agent unreachable over SSH (boot into emergency mode)
-
-**Symptom:** `ssh azza@192.168.56.102` timed out. The VirtualBox console showed
-emergency mode, and `ip -4 addr` listed only the loopback interface.
-
-![Agent console in emergency mode](../images/agent-emergency-mode.png)
-
-**Diagnosis**
-
-- Console message: `vboxsf: Host rejected mount of 'linux_access' with error -2`
-- `systemctl --failed` listed `mnt-shared.mount` (`/mnt/shared`)
-- `/etc/fstab` line 11: `linux_access /mnt/shared vboxsf defaults 0 0`
-
-**Cause:** the clone inherited a VirtualBox shared-folder entry from the original VM.
-The share does not exist for the clone, so the mount fails. The entry has no
-`nofail`, so the failure interrupts the boot.
-
-**Fix applied:** exited emergency mode from the console. The VM finished booting,
-the network came up and the agent worked again.
-
-**Known issue (not fixed yet):** the fstab entry is still present, so a reboot will
-probably cause the same problem. Planned fix: back up `/etc/fstab`, comment out
-line 11, run `sudo systemctl daemon-reload`, reboot and check `systemctl --failed`.
-
-**Lesson:** a full clone inherits host-specific settings (shared folders, fstab
-entries). Check them before using a clone as a lab machine.
