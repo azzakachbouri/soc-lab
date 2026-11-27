@@ -40,7 +40,9 @@ sudo auditctl -l | grep 'audit-wazuh-c'
 
 `augenrules` combines `.rules` files from `/etc/audit/rules.d/` and loads them into Audit. Saving the rules there makes them available at boot; `auditctl -l` confirms the rules are active now. [Ubuntu `augenrules` manual](https://manpages.ubuntu.com/manpages/focal/man8/augenrules.8.html)
 
-These rules record every program execution by the lab account, so normal activity can create many routine Audit events. The scope is limited to effective UID 1000. A reboot test has not yet been recorded.
+These rules record every program execution by the lab account, so normal activity can create many routine Audit events. The scope is limited to effective UID 1000.
+
+**Persistence check (Nov 27, 2026):** after rebooting `agent-ubuntu`, `auditd` was `active`, both `audit-wazuh-c` rules appeared in `sudo auditctl -l`, and the Wazuh agent state was `connected`. This confirms the rules loaded again at startup.
 
 ## Enrollment and snapshots
 

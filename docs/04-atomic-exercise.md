@@ -101,7 +101,7 @@ After rule 100501 was added to the manager and the manager restarted, the test w
 
 ### Persistent Audit configuration
 
-After the test and near-miss checks, I installed the same `execve` rules persistently on `agent-ubuntu` in `/etc/audit/rules.d/soc-lab.rules`, loaded them with `sudo augenrules --load`, and checked the active rules with `sudo auditctl -l | grep 'audit-wazuh-c'`. The tracked rule file is [`../detections/audit/soc-lab.rules`](../detections/audit/soc-lab.rules). I have not yet recorded a reboot test.
+After the test and near-miss checks, I installed the same `execve` rules persistently on `agent-ubuntu` in `/etc/audit/rules.d/soc-lab.rules` and loaded them with `sudo augenrules --load`. After reboot, both rules were present, `auditd` was active, and the Wazuh agent was connected. The tracked rule file is [`../detections/audit/soc-lab.rules`](../detections/audit/soc-lab.rules).
 
 ## Benign near-miss check
 

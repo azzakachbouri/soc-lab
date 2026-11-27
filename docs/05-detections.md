@@ -28,7 +28,7 @@ In this lab, rule 5710 (level 5) matches `illegal user|invalid user` under paren
 - Configuration validation: `/var/ossec/bin/wazuh-analysisd -t` returned `exit=0`.
 - The Wazuh manager was restarted before the live test.
 - The initial live tests used temporary endpoint Audit rules, which were removed after testing. I later installed the persistent rules on `agent-ubuntu` at `/etc/audit/rules.d/soc-lab.rules` and loaded them with `sudo augenrules --load`.
-- **Persistent endpoint source:** [`soc-lab.rules`](../detections/audit/soc-lab.rules). I checked the active rules with `sudo auditctl -l | grep audit-wazuh-c`. A reboot test has not yet been recorded.
+- **Persistent endpoint source:** [`soc-lab.rules`](../detections/audit/soc-lab.rules). After rebooting `agent-ubuntu`, both rules were present, `auditd` was active, and the Wazuh agent was connected.
 - **Next tuning step:** record any benign Bash scripts launched from `/tmp` and adjust the detection if they create too many alerts.
 
 ## Validation worksheet
