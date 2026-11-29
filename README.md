@@ -7,15 +7,15 @@ A small Wazuh lab for learning alert investigation and detection engineering. Si
 | Machine | Role | Address | Network |
 |---|---|---|---|
 | Windows PC | Test client / admin | 192.168.56.1 | Host-only |
-| Wazuh-Server (Ubuntu 22.04) | Wazuh 4.10.5 manager, indexer, dashboard | 192.168.56.101 | NAT + Host-only |
-| agent-ubuntu | Monitored Ubuntu endpoint | 192.168.56.102 | NAT + Host-only |
+| Wazuh-Server (Ubuntu 22.04) | Wazuh 4.10.5 manager, indexer, dashboard | 192.168.56.101 | Adapter 1: NAT; Adapter 2: Host-only |
+| agent-ubuntu | Monitored Ubuntu endpoint | 192.168.56.102 | Adapter 1: NAT; Adapter 2: Host-only |
 
 ## Progress
 
 | Phase | Status |
 |---|---|
 | 1. Lab setup | **Completed** — agent enrolled; `auditd` is active and persistent `execve` rules are loaded on `agent-ubuntu` |
-| 2. Attack simulation | Manual SSH test documented; Atomic T1059.004 test generated an alert |
+| 2. Attack simulation | **In progress** — manual SSH test documented; Atomic T1059.004 test generated an alert |
 | 3. Custom detections | **Completed** — rule 100501 passed positive and benign near-miss checks; its Audit event source is configured persistently |
 | 4. TCP-proxy logs | Planned |
 | 5. Incident report | Planned |
@@ -51,3 +51,7 @@ Confirm `agent-ubuntu` is Active, send a probe and verify its alert, wait 30 sec
 ## Security
 
 No passwords, keys, or VM files belong in this repository. See `.gitignore`.
+
+## AI use
+
+AI assistance helped with troubleshooting, documentation, and drafting configuration and detection logic. I tested the rules and verified the results in my Wazuh lab.

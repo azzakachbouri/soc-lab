@@ -4,8 +4,8 @@
 
 | VM | OS | Resources | Network | Address |
 |---|---|---|---|---|
-| Wazuh-Server | Ubuntu Server 22.04 | 8 GB RAM, 4 vCPU, 50 GB disk | NAT + Host-only | 192.168.56.101 |
-| agent-ubuntu | Ubuntu clone | 2 GB RAM, 2 vCPU | NAT + Host-only | 192.168.56.102 |
+| Wazuh-Server | Ubuntu Server 22.04 | 8 GB RAM, 4 vCPU, 50 GB disk | Adapter 1: NAT; Adapter 2: Host-only | 192.168.56.101 |
+| agent-ubuntu | Ubuntu clone | 2 GB RAM, 2 vCPU | Adapter 1: NAT; Adapter 2: Host-only | 192.168.56.102 |
 
 Both VMs reach each other on the Host-only network (`192.168.56.0/24`). Wazuh traffic uses this network; the agent route to the manager is via `enp0s8`.
 
