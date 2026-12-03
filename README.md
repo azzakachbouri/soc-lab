@@ -18,7 +18,7 @@ A small Wazuh lab for learning alert investigation and detection engineering. Si
 | 2. Attack simulation | **In progress** — manual SSH test documented; Atomic T1059.004 test generated an alert |
 | 3. Custom detections | **Completed** — rule 100501 passed positive and benign near-miss checks; its Audit event source is configured persistently |
 | 4. TCP-proxy logs | **In progress** — replayed proxy JSON was collected and decoded; final detection is pending |
-| 5. Incident report | Planned |
+| 5. Incident report | **Completed** — Atomic T1059.004 test documented with evidence and limitations |
 | 6. Cloud logs (optional) | Planned |
 
 ## Documentation
@@ -30,6 +30,7 @@ A small Wazuh lab for learning alert investigation and detection engineering. Si
 - [Atomic Red Team](docs/04-atomic-exercise.md)
 - [Detection engineering](docs/05-detections.md)
 - [TCP-proxy integration](docs/06-proxy-integration.md)
+- [Atomic test incident report](docs/incidents/atomic-t1059-004-report.md)
 - [Incident report template](docs/incidents/incident-report-template.md)
 
 ## Architecture
