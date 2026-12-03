@@ -55,4 +55,4 @@ These rules record every program execution by the lab account, so normal activit
 
 ## Clone note
 
-The clone inherited a VirtualBox shared-folder line in `/etc/fstab`. It is now commented out. Confirm a normal boot after restart; see [Troubleshooting](02-troubleshooting.md).
+The clone inherited a VirtualBox shared-folder line in `/etc/fstab`. It was commented out on <2026-12-03 11:07:21>. The reboot on Nov 27, 2026 completed normally, and `systemctl --failed` listed no failed units. See [Troubleshooting](02-troubleshooting.md).
