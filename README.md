@@ -31,7 +31,6 @@ A small Wazuh lab for learning alert investigation and detection engineering. Si
 - [Detection engineering](docs/05-detections.md)
 - [TCP-proxy integration](docs/06-proxy-integration.md)
 - [Atomic test incident report](docs/incidents/atomic-t1059-004-report.md)
-- [Incident report template](docs/incidents/incident-report-template.md)
 
 ## Architecture
 

@@ -1,5 +1,30 @@
 # TCP-proxy monitoring log integration
 
+**Status:** in progress. The proxy project remains separate from this Wazuh lab. I replayed saved JSON events through `agent-ubuntu` and confirmed that Wazuh can decode them. A live scan from my PC produced a new event in `events.jsonl` on Dec 13, 2026, but I have not forwarded it to Wazuh or written the final detection.
+
+## Proxy event source
+
+The proxy project is in the separate `teleinfo` folder on the Windows host. It writes one JSON event per line to `events.jsonl`. The replayed records are historical examples, not live activity. In the events I tested, `source_ip` is `172.18.0.1`, the gateway of the Docker network `teleinfo_default`, not the address of a real client. Same-IP correlation with SSH alerts therefore does not work with the proxy running in Docker (see "Findings and limitations").
+
+## Replay check (Dec 2, 2026)
+
+1. I copied three saved `SCAN_DETECTED` lines to `/var/log/proxy/events.jsonl` on `agent-ubuntu`.
+2. I added a JSON `<localfile>` entry for that path in the agent's `/var/ossec/etc/ossec.conf`. The log collector reported `Analyzing file: '/var/log/proxy/events.jsonl'`, and the agent was connected.
+3. On the manager, `wazuh-logtest` decoded the sample as `json` and extracted `type`, `source_ip`, `severity`, `mitre_technique`, and other fields.
+4. For an end-to-end check, I added temporary rule **100502**, matching JSON events with `type=SCAN_DETECTED`. The rule configuration check returned `exit=0`; after restarting the manager, both manager and agent were Active. Appending the sample twice produced two rule-100502 alerts in the dashboard.
+
+![Wazuh dashboard showing two proxy pipeline-check alerts](../images/proxy-scan-pipeline-check.png)
+
+**What this proves:** the agent read the JSON file, sent the events, and the manager decoded and matched them. These were replayed records, not new scans.
+
+## Remaining work
+
+- Confirm that temporary rule 100502 is removed from the manager's rules file; keep the JSON log-collection setting on the agent.
+- Fill in the detection table (event types, levels, ATT&CK IDs).
+- Write and test the chosen rule or rules, including a benign near-miss, then document the outcome.
+- Correlate proxy scans with SSH alerts by time window, not by address, and state the weakness: no identity link between the two events.
+- Clean up the lab: remove the temporary firewall rule "temp-proxy-6000", turn off firewall drop logging, run `docker compose down`.
+
 ## Event format
 
 The Docker Compose project `teleinfo` writes one JSON event per line to `events.jsonl`. A real event has this format:
