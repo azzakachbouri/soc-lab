@@ -1,5 +1,25 @@
 # Troubleshooting
 
+## VM cannot reach the proxy port (Windows Firewall)
+
+**Symptom:** `agent-ubuntu` cannot reach `192.168.56.1:6000`; `nc` to the address timed out.
+
+**Checks:**
+
+```text
+ip route get 192.168.56.1
+```
+
+The route uses `enp0s8` with source `192.168.56.102`. From the PC, `Test-NetConnection 192.168.56.1 -Port 6000` succeeded.
+
+**Evidence:** the Windows Firewall log showed DROP entries for TCP traffic from `192.168.56.102` to `192.168.56.1:6000`, process PID `24980` (`com.docker.backend`). A temporary inbound allow rule restricted to `192.168.56.102` did not fix the timeout. An inbound Block rule named `com.docker.backend.exe` exists on the Public profile. `Get-NetConnectionProfile` showed only the Wi-Fi network as Public; the host-only adapter did not appear.
+
+**Cause (hypothesis):** the `com.docker.backend.exe` Block rule takes precedence over the temporary allow rule and causes the drops.
+
+**Decision:** do not disable or change Windows Firewall rules to finish this test.
+
+**Lesson:** a successful PC-to-host connection does not prove that `agent-ubuntu` can reach the published proxy port. The route on the VM and the firewall logs must be checked separately.
+
 ## Agent boots into emergency mode
 
 The cloned VM inherited a VirtualBox shared-folder mount (`linux_access`) in `/etc/fstab`. The entry is now commented out, so Ubuntu skips it. The line was commented out on <date>, and the next boot was normal (`systemctl --failed` listed no failed units).
