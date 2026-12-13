@@ -19,7 +19,7 @@ The proxy project is in the separate `teleinfo` folder on the Windows host. It w
 
 ## Remaining work
 
-- Confirm that temporary rule 100502 is removed from the manager's rules file; keep the JSON log-collection setting on the agent.
+- Temporary rule 100502 was confirmed removed from the manager on Dec 13, 2026.
 - Fill in the detection table (event types, levels, ATT&CK IDs).
 - Write and test the chosen rule or rules, including a benign near-miss, then document the outcome.
 - Correlate proxy scans with SSH alerts by time window, not by address, and state the weakness: no identity link between the two events.

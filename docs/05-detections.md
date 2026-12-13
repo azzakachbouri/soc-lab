@@ -22,6 +22,17 @@ In this lab, rule 5710 (level 5) matches `illegal user|invalid user` under paren
 - **Benign near-miss:** `bash -c 'echo "SOC lab benign command test"'` produced a base rule 80792 Bash event. No new rule 100501 alert appeared at about 14:16:31 dashboard time; the only 100501 result was the earlier Atomic test around 14:04. Positive and benign checks passed.
 - **False positives:** legitimate installers and user scripts may execute from `/tmp`. The rule is a lab starting point; tune it with observed benign activity before using it beyond this lab.
 
+## Limits of rule 100501 (not tested)
+
+The Audit rules in [`detections/audit/soc-lab.rules`](../detections/audit/soc-lab.rules) record only `execve` events where the effective user ID is 1000. Commands run as root, including through `sudo`, are not recorded by these rules.
+
+Rule 100501 requires `audit.exe = /usr/bin/bash` and `audit.execve.a1` starting with `/tmp/`.
+
+- **Not tested:** `cd /tmp && bash x.sh` would not match.
+- **Not tested:** `bash -x /tmp/x.sh` would not match.
+- **Not tested:** `sh /tmp/x.sh` would not match.
+- **Not tested:** `python3 /tmp/x.py` would not match.
+
 ### Deployment record
 
 - Manager rule file: `/var/ossec/etc/rules/soc_lab_audit_rules.xml`

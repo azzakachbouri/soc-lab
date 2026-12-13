@@ -31,5 +31,5 @@ Rule 5712 fired during a 10-attempt test. The event-level count means that resul
 
 The alert pipeline recovered after restarting, but the cause of the earlier missing alerts is **unknown**. Before future exercises, confirm the agent is Active, wait 30 seconds after a restart, and send a probe event. Save both machines' Wazuh logs before restarting if alerts stop again.
 
-**Follow-up:** `probe2` has zero matches in `alerts.json`; its timing relative to journald startup may explain the missing event, but that is not confirmed.
+**Follow-up:** `probe2` has zero matches in `alerts.json`; `grep -c probe2 on alerts.json` returned 0. **Hypothesis:** the line was written before the Wazuh agent's journal reader started after the agent restart. Not confirmed.
 

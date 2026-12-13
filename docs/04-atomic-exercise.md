@@ -95,7 +95,7 @@ After rule 100501 was added to the manager and the manager restarted, the test w
 - **Start time:** `2026-11-27 13:04:55 UTC`.
 - **Test file:** `/tmp/tmp.Qxaw5MQe6L`.
 - **Output:** `uid=1000(azza)` and the user's groups.
-- **Wazuh result:** one level-7 alert, rule **100501**, `Audit: Bash executed a script from /tmp.` The dashboard displayed it at about Nov 27, 2026 14:04:56; its displayed timezone was not confirmed.
+- **Wazuh result:** one level-7 alert, rule **100501**, `Audit: Bash executed a script from /tmp.` The dashboard displayed it at about Nov 27, 2026 14:04:56. The dashboard shows local time, one hour ahead of UTC (for example, the 5502 alert on Oct 18 had JSON timestamp 20:14:09Z and was displayed as 21:14:09). The 14:04:56 display time is consistent with the 13:04:55 UTC start. I have not yet read the JSON timestamp of the 100501 alert.
 - **Cleanup:** `rm -- "$TMPFILE"` and both `auditctl -d` commands were run; no errors were shown.
 - **Conclusion:** the custom rule matched the Bash execution and distinguished it from generic level-3 rule 80792 events.
 

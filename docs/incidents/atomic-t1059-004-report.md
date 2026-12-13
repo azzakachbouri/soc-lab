@@ -15,7 +15,7 @@ The test created a temporary Bash script containing `id`, ran it as `azza`, and 
 - The command completed as `uid=1000(azza)`; Audit reported successful execution (`success=yes`).
 - The decoded event showed `audit.exe=/usr/bin/bash`, `audit.execve.a1=/tmp/tmp.Qxaw5MQe6L`, and `audit.euid=1000`.
 - Built-in rule **80792** matched the Audit command event. Custom rule **100501** matched Bash executing a script from `/tmp` and mapped it to **T1059.004 — Unix Shell**.
-- The dashboard showed the rule-100501 alert at about **14:04:56**; its displayed timezone was not confirmed.
+- The dashboard showed the rule-100501 alert at about **14:04:56**. The dashboard shows local time, one hour ahead of UTC (for example, the 5502 alert on Oct 18 had JSON timestamp 20:14:09Z and was displayed as 21:14:09). The 14:04:56 display time is consistent with the 13:04:55 UTC start. I have not yet read the JSON timestamp of the 100501 alert.
 
 ## Assessment
 

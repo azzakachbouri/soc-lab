@@ -16,7 +16,7 @@ A small Wazuh lab for learning alert investigation and detection engineering. Si
 |---|---|
 | 1. Lab setup | **Completed** — agent enrolled; `auditd` is active and persistent `execve` rules are loaded on `agent-ubuntu` |
 | 2. Attack simulation | **In progress** — manual SSH test documented; Atomic T1059.004 test generated an alert |
-| 3. Custom detections | **Completed** — rule 100501 passed positive and benign near-miss checks; its Audit event source is configured persistently |
+| 3. Custom detections | **1 custom rule (100501) done; proxy rules in progress** |
 | 4. TCP-proxy logs | **In progress** — replayed proxy JSON was collected and decoded; final detection is pending |
 | 5. Incident report | **Completed** — Atomic T1059.004 test documented with evidence and limitations |
 | 6. Cloud logs (optional) | Planned |
